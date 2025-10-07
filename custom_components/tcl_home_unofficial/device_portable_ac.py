@@ -59,9 +59,11 @@ async def get_stored_portable_ac_data(
     stored_data, need_save = safe_set_value(stored_data, "user_config.behavior.silent_beep_when_turn_on", False)
 
     stored_data, need_save = safe_set_value(stored_data, "target_temperature.Cool.value", 22)
+    stored_data, need_save = safe_set_value(stored_data, "target_temperature.Heat.value", 27)
 
     default_wind_speed = "Auto"
     stored_data, need_save = safe_set_value(stored_data, "fan_speed.Cool.value", default_wind_speed)
+    stored_data, need_save = safe_set_value(stored_data, "fan_speed.Heat.value", default_wind_speed)
     stored_data, need_save = safe_set_value(stored_data, "fan_speed.Dehumidification.value", default_wind_speed)
     stored_data, need_save = safe_set_value(stored_data, "fan_speed.Fan.value", default_wind_speed)
     stored_data, need_save = safe_set_value(stored_data, "fan_speed.Auto.value", default_wind_speed)
@@ -86,5 +88,11 @@ def handle_portable_ac_mode_change(desired_state:dict, value:ModeEnum, supported
             desired_state["windSpeed"] = 0
         case ModeEnum.FAN:
             desired_state["sleep"] = 0
-            desired_state["windSpeed"] = 1        
+            desired_state["windSpeed"] = 1
+        case ModeEnum.HEAT:
+            targetCelsiusDegree = stored_data["target_temperature"][ModeEnum.HEAT]["value"]
+            desired_state["sleep"] = 0
+            desired_state["windSpeed"] = 2
+            desired_state["targetCelsiusDegree"] = targetCelsiusDegree
+            desired_state["targetFahrenheitDegree"] = celsius_to_fahrenheit(targetCelsiusDegree)        
     return desired_state
