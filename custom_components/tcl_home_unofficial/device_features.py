@@ -261,6 +261,7 @@ def getSupportedFeatures(
                 DeviceFeatureEnum.MODE_AC_DEHUMIDIFICATION,
                 DeviceFeatureEnum.MODE_AC_FAN,
                 DeviceFeatureEnum.MODE_AC_COOL,
+                DeviceFeatureEnum.MODE_AC_HEAT,
                 DeviceFeatureEnum.SWITCH_POWER,
                 DeviceFeatureEnum.SWITCH_SLEEP,
                 DeviceFeatureEnum.SELECT_MODE,
